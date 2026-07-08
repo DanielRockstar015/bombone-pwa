@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#ec4899" />
+    <meta name="description" content="Bomboné - Gestión de pedidos de chocolates y dulces" />
+
+    <!-- PWA / iOS -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Bomboné" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="application-name" content="Bomboné" />
+
+    <!-- Icons iOS -->
+    <link rel="apple-touch-icon" sizes="180x180" href="%PUBLIC_URL%/icons/lo.png" />
+    <link rel="apple-touch-icon" sizes="152x152" href="%PUBLIC_URL%/icons/lo.png" />
+    <link rel="apple-touch-icon" sizes="120x120" href="%PUBLIC_URL%/icons/lo.png" />
+
+    <!-- Manifest -->
+    <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="%PUBLIC_URL%/icons/lo.png" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+    <title>Bomboné🍫</title>
+
+    <style>
+      * { -webkit-tap-highlight-color: transparent; }
+      body {
+        margin: 0;
+        background: #fdf2f8;
+        overscroll-behavior: none;
+      }
+      #root { height: 100%; }
+      /* Splash screen */
+      #splash {
+        position: fixed; inset: 0;
+        background: linear-gradient(135deg, #ec4899, #a855f7);
+        display: flex; flex-direction: column;
+        align-items: center; justify-content: center;
+        z-index: 9999;
+        transition: opacity .5s ease;
+      }
+      #splash.hide { opacity: 0; pointer-events: none; }
+      #splash-emoji { font-size: 80px; animation: float 2s ease-in-out infinite; }
+      #splash-title { font-family: 'Playfair Display', serif; color: white; font-size: 36px; margin-top: 16px; }
+      #splash-sub { color: rgba(255,255,255,.75); font-family: 'DM Sans', sans-serif; font-size: 14px; margin-top: 6px; }
+      @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-10px)} }
+      @keyframes spin { to{transform:rotate(360deg)} }
+      #splash-spinner {
+        width: 36px; height: 36px;
+        border: 3px solid rgba(255,255,255,.3);
+        border-top-color: white;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+        margin-top: 30px;
+      }
+
+      #splash-image {
+      width: 120px;      /* Ajusta el tamaño */
+      height: auto;
+      display: block;
+      margin: 0 auto;
+       }
+    </style>
+  </head>
+  <body>
+
+    <!-- Splash screen -->
+<div id="splash">
+  <div id="splash-emoji">
+    <img src="%PUBLIC_URL%/icons/carga.png" alt="Bomboné Logo" id="splash-image">
+  </div>
+  <div id="splash-title">Bomboné</div>
+  <div id="splash-sub">Postres de chocolates hechos para toda ocasión con amor 💕</div>
+  <div id="splash-spinner"></div>
+</div>
+
+    <div id="root"></div>
+
+    <script>
+      // Hide splash when app loads
+      window.addEventListener('load', () => {
+        setTimeout(() => {
+          const s = document.getElementById('splash');
+          if (s) { s.classList.add('hide'); setTimeout(() => s.remove(), 500); }
+        }, 1200);
+      });
+
+      // Register service worker
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/service-worker.js')
+            .then(reg => console.log('SW registered:', reg.scope))
+            .catch(err => console.log('SW error:', err));
+        });
+      }
+    </script>
+  </body>
+</html>

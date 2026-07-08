@@ -1,0 +1,27 @@
+{
+  "short_name": "Bomboné",
+  "name": "Bomboné - Gestión de Pedidos",
+  "description": "Gestión de pedidos de chocolates y dulces artesanales",
+  "icons": [
+    {
+      "src": "icons/carga.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/lo.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ec4899",
+  "background_color": "#fdf2f8",
+  "lang": "es",
+  "categories": ["business", "productivity"],
+  "screenshots": []
+}
